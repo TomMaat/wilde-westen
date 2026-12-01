@@ -51,7 +51,7 @@ const CONFIG = {
     SNAP_ROLE_ID: '1577431372321263687',
     SNAP_BUTTON_ID: 'snap_ping_click',
     // Optioneel: eigen gele emoji voor de knop. Laat leeg voor 🟡.
-    SNAP_BUTTON_EMOJI: '🟡',
+    SNAP_BUTTON_EMOJI: '<:snapchat:1577436666564575262',
 
     HONEYPOT_CHANNEL_ID: '1576721046495559710',
     HONEYPOT_LOG_ID: '1577430919701069927',
