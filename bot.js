@@ -32,6 +32,9 @@ http.createServer((req, res) => {
 // Wilde Westen kleuren (bruin/zand)
 const PURPLE = { main: '#8B4513', dark: '#5D2E0C', light: '#C19A6B', accent: '#A0522D', soft: '#DEB887' };
 
+// Snapchat geel (fallback als rol geen kleur heeft)
+const SNAP_YELLOW = '#FFD700';
+
 const CONFIG = {
     TOKEN: process.env.DISCORD_TOKEN,
     GITHUB_TOKEN: process.env.GITHUB_TOKEN,
@@ -47,6 +50,8 @@ const CONFIG = {
     SNAP_CHANNEL_ID: '1576715831801417929',
     SNAP_ROLE_ID: '1577431372321263687',
     SNAP_BUTTON_ID: 'snap_ping_click',
+    // Optioneel: eigen gele emoji voor de knop. Laat leeg voor 🟡.
+    SNAP_BUTTON_EMOJI: '🟡',
 
     HONEYPOT_CHANNEL_ID: '1576721046495559710',
     HONEYPOT_LOG_ID: '1577430919701069927',
@@ -54,7 +59,6 @@ const CONFIG = {
     CALL_CHANNEL_ID: '1577430294342934608',
     CALL_CATEGORY_ID: '1576716575250325604',
 
-    // Alle logs naar één kanaal
     VERIFY_LOG_ID: '1577430919701069927',
     SNAP_LOG_ID: '1577430919701069927',
     CALL_LOG_ID: '1577430919701069927',
@@ -101,6 +105,15 @@ let antinukeData = { enabled: true };
 let joinTimes = {};
 let backups = {};
 let gistReady = false;
+
+// --- HULPFUNCTIE: rolkleur ---
+function getRoleColor(guild, roleId, fallback = PURPLE.main) {
+    try {
+        const role = guild?.roles?.cache?.get(roleId);
+        if (!role || !role.color) return fallback;
+        return `#${role.color.toString(16).padStart(6, '0')}`;
+    } catch (e) { return fallback; }
+}
 
 async function gistRequest(method, endpoint, body) {
     const url = `https://api.github.com${endpoint}`;
@@ -682,7 +695,7 @@ async function loadBackup(guild, backupId) {
         try {
             const existing = guild.roles.cache.get(r.id) || guild.roles.cache.find(x => x.name === r.name);
             if (existing) { await existing.edit({ name: r.name, color: r.color, hoist: r.hoist, mentionable: r.mentionable, permissions: BigInt(r.permissions) }).catch(err => result.errors.push(`Rol ${r.name}: ${err.message}`)); roleIdMap.set(r.id, existing.id); result.rolesUpdated++; }
-            else { const nr = await guild.roles.create({ name: r.name, color: r.color, hoist: r.hoist, mentionable: r.mentionable, permissions: BigInt(r.permissions), reason: 'Backup' }); roleIdMap.set(r.id, nr.id); result.rolesCreated++; }
+            else { const nr = await guild.roles.create({ name: r.name, colors: { primaryColor: r.color }, hoist: r.hoist, mentionable: r.mentionable, permissions: BigInt(r.permissions), reason: 'Backup' }); roleIdMap.set(r.id, nr.id); result.rolesCreated++; }
         } catch (err) { result.errors.push(`Rol ${r.name}: ${err.message}`); }
     }
     const categoryIdMap = new Map();
@@ -803,7 +816,7 @@ async function createCall(interaction, name, isPrivate) {
 }
 
 // --- BOT ONLINE ---
-client.once('ready', async () => {
+client.once('clientReady', async () => {
     console.log(`Ingelogd als ${client.user.tag}`);
     await initGist().catch(err => console.error('Gist init fout:', err.message));
 
@@ -828,6 +841,7 @@ client.once('ready', async () => {
         console.log('Slash commands geregistreerd');
     } catch (err) { console.error('Fout bij registreren commands:', err); }
 
+    // Verify panel (paars/bruin)
     try {
         const verifyChannel = await client.channels.fetch(CONFIG.VERIFY_CHANNEL_ID);
         if (verifyChannel) {
@@ -839,14 +853,16 @@ client.once('ready', async () => {
         }
     } catch (err) { console.error('Verify panel fout:', err.message); }
 
+    // Snapchat panel (GEEL — rolkleur)
     try {
         await new Promise(r => setTimeout(r, 3000));
         const snapChannel = await client.channels.fetch(CONFIG.SNAP_CHANNEL_ID);
         if (snapChannel) {
             await cleanupOldPanels(snapChannel, 'Snapchat Ping');
             const snapCount = await countRoleMembers(snapChannel.guild, CONFIG.SNAP_ROLE_ID, false);
-            const embed = new EmbedBuilder().setTitle('Snapchat Ping').setDescription('Klik op de knop hieronder om de **Snapchat Ping** rol te krijgen.\n\nJe krijgt dan een ping wanneer er snaps gedropped worden.').setColor(PURPLE.main).setThumbnail(CONFIG.LOGO_URL);
-            const button = new ButtonBuilder().setCustomId(CONFIG.SNAP_BUTTON_ID).setLabel(`${snapCount}`).setEmoji('👻').setStyle(ButtonStyle.Primary);
+            const snapColor = getRoleColor(snapChannel.guild, CONFIG.SNAP_ROLE_ID, SNAP_YELLOW);
+            const embed = new EmbedBuilder().setTitle('Snapchat Ping').setDescription('Klik op de knop hieronder om de **Snapchat Ping** rol te krijgen.\n\nJe krijgt dan een ping wanneer er snaps gedropped worden.').setColor(snapColor).setThumbnail(CONFIG.LOGO_URL);
+            const button = new ButtonBuilder().setCustomId(CONFIG.SNAP_BUTTON_ID).setLabel(`${snapCount}`).setEmoji(CONFIG.SNAP_BUTTON_EMOJI).setStyle(ButtonStyle.Secondary);
             await snapChannel.send({ embeds: [embed], components: [new ActionRowBuilder().addComponents(button)] });
         }
     } catch (err) { console.error('Snap panel fout:', err.message); }
@@ -912,7 +928,7 @@ client.on('guildMemberRemove', async (member) => {
         color: PURPLE.dark, thumbnail: member.user.displayAvatarURL({ dynamic: true, size: 128 })
     });
     if (hadVerify) { roleCountCache.delete(CONFIG.VERIFY_ROLE_ID); await refreshPanel(CONFIG.VERIFY_CHANNEL_ID, CONFIG.VERIFY_BUTTON_ID, '✅', ButtonStyle.Success, CONFIG.VERIFY_ROLE_ID); }
-    if (hadSnap) { roleCountCache.delete(CONFIG.SNAP_ROLE_ID); await refreshPanel(CONFIG.SNAP_CHANNEL_ID, CONFIG.SNAP_BUTTON_ID, '👻', ButtonStyle.Primary, CONFIG.SNAP_ROLE_ID); }
+    if (hadSnap) { roleCountCache.delete(CONFIG.SNAP_ROLE_ID); await refreshPanel(CONFIG.SNAP_CHANNEL_ID, CONFIG.SNAP_BUTTON_ID, CONFIG.SNAP_BUTTON_EMOJI, ButtonStyle.Secondary, CONFIG.SNAP_ROLE_ID); }
 });
 
 client.on('guildMemberUpdate', async (oldMember, newMember) => {
@@ -931,8 +947,8 @@ client.on('guildMemberUpdate', async (oldMember, newMember) => {
         roleCountCache.delete(CONFIG.VERIFY_ROLE_ID);
         await refreshPanel(CONFIG.VERIFY_CHANNEL_ID, CONFIG.VERIFY_BUTTON_ID, '✅', ButtonStyle.Success, CONFIG.VERIFY_ROLE_ID);
     }
-    if (!oldSnap && newSnap) { roleCountCache.delete(CONFIG.SNAP_ROLE_ID); await refreshPanel(CONFIG.SNAP_CHANNEL_ID, CONFIG.SNAP_BUTTON_ID, '👻', ButtonStyle.Primary, CONFIG.SNAP_ROLE_ID); }
-    else if (oldSnap && !newSnap) { roleCountCache.delete(CONFIG.SNAP_ROLE_ID); await refreshPanel(CONFIG.SNAP_CHANNEL_ID, CONFIG.SNAP_BUTTON_ID, '👻', ButtonStyle.Primary, CONFIG.SNAP_ROLE_ID); }
+    if (!oldSnap && newSnap) { roleCountCache.delete(CONFIG.SNAP_ROLE_ID); await refreshPanel(CONFIG.SNAP_CHANNEL_ID, CONFIG.SNAP_BUTTON_ID, CONFIG.SNAP_BUTTON_EMOJI, ButtonStyle.Secondary, CONFIG.SNAP_ROLE_ID); }
+    else if (oldSnap && !newSnap) { roleCountCache.delete(CONFIG.SNAP_ROLE_ID); await refreshPanel(CONFIG.SNAP_CHANNEL_ID, CONFIG.SNAP_BUTTON_ID, CONFIG.SNAP_BUTTON_EMOJI, ButtonStyle.Secondary, CONFIG.SNAP_ROLE_ID); }
 });
 
 // --- ANTI-NUKE ---
@@ -1123,7 +1139,7 @@ client.on('interactionCreate', async (interaction) => {
             const raw = interaction.fields.getTextInputValue('cr_name').trim();
             if (!raw) return interaction.editReply({ content: 'Ongeldig.' });
             const fontName = toFont(raw);
-            const newRole = await interaction.guild.roles.create({ name: fontName, color: 0x8B4513, reason: `Custom role door ${interaction.user.tag}` });
+            const newRole = await interaction.guild.roles.create({ name: fontName, colors: { primaryColor: 0x8B4513 }, reason: `Custom role door ${interaction.user.tag}` });
             customRoles.push({ name: fontName, roleId: newRole.id, order: customRoles.length });
             await saveToGist();
             await updateCustomRolePanel();
@@ -1221,41 +1237,6 @@ client.on('interactionCreate', async (interaction) => {
             } catch (err) {}
             return interaction.update({ content: `✅ Nieuwe winnaar: <@${newWinner}>.`, components: [] });
         }
-        if (interaction.customId.startsWith('call_allow_select_')) {
-            const channelId = interaction.customId.replace('call_allow_select_', '');
-            const call = activeCalls.get(channelId);
-            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
-            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
-            const userId = interaction.values[0];
-            const channel = await client.channels.fetch(channelId).catch(() => null);
-            if (!channel) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
-            await channel.permissionOverwrites.edit(userId, { ViewChannel: true, Connect: true }).catch(() => {});
-            const allowed = callAllowed.get(channelId) || new Set();
-            allowed.add(userId);
-            callAllowed.set(channelId, allowed);
-            await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
-            await interaction.update({ content: `✅ <@${userId}> toegevoegd.`, components: [] });
-            return;
-        }
-        if (interaction.customId.startsWith('call_remove_select_')) {
-            const channelId = interaction.customId.replace('call_remove_select_', '');
-            const call = activeCalls.get(channelId);
-            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
-            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
-            const userId = interaction.values[0];
-            if (userId === call.ownerId) return interaction.reply({ content: 'Je kan de eigenaar niet verwijderen.', flags: MessageFlags.Ephemeral });
-            const channel = await client.channels.fetch(channelId).catch(() => null);
-            if (!channel) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
-            await channel.permissionOverwrites.delete(userId).catch(() => {});
-            const member = await interaction.guild.members.fetch(userId).catch(() => null);
-            if (member && member.voice.channelId === channelId) await member.voice.disconnect().catch(() => {});
-            const allowed = callAllowed.get(channelId) || new Set();
-            allowed.delete(userId);
-            callAllowed.set(channelId, allowed);
-            await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
-            await interaction.update({ content: `✅ <@${userId}> verwijderd.`, components: [] });
-            return;
-        }
         return;
     }
 
@@ -1275,18 +1256,24 @@ client.on('interactionCreate', async (interaction) => {
             return interaction.reply({ content: '✅ Je bent geverifieerd!', flags: MessageFlags.Ephemeral });
         }
 
-        // Snap ping
+        // Snap ping (toggle)
         if (id === CONFIG.SNAP_BUTTON_ID) {
             const member = interaction.member;
+            const snapColor = getRoleColor(interaction.guild, CONFIG.SNAP_ROLE_ID, SNAP_YELLOW);
             if (member.roles.cache.has(CONFIG.SNAP_ROLE_ID)) {
                 await member.roles.remove(CONFIG.SNAP_ROLE_ID).catch(() => {});
+                await sendLog(interaction.guild, CONFIG.SNAP_LOG_ID, {
+                    title: '👻 Snapchat Ping uit',
+                    description: `**Gebruiker:** ${interaction.user.tag} (\`${interaction.user.id}\`)`,
+                    color: snapColor, thumbnail: interaction.user.displayAvatarURL({ dynamic: true, size: 128 })
+                });
                 return interaction.reply({ content: '👻 Snapchat Ping **uitgezet**.', flags: MessageFlags.Ephemeral });
             } else {
                 await member.roles.add(CONFIG.SNAP_ROLE_ID).catch(() => {});
                 await sendLog(interaction.guild, CONFIG.SNAP_LOG_ID, {
                     title: '👻 Snapchat Ping aan',
                     description: `**Gebruiker:** ${interaction.user.tag} (\`${interaction.user.id}\`)`,
-                    color: PURPLE.main, thumbnail: interaction.user.displayAvatarURL({ dynamic: true, size: 128 })
+                    color: snapColor, thumbnail: interaction.user.displayAvatarURL({ dynamic: true, size: 128 })
                 });
                 return interaction.reply({ content: '👻 Snapchat Ping **aangezet**.', flags: MessageFlags.Ephemeral });
             }
