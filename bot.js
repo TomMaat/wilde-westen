@@ -24,55 +24,52 @@ const {
 const PORT = process.env.PORT || 3000;
 http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
-    res.end('Familie Snus bot is online');
+    res.end('Wilde Westen bot is online');
 }).listen(PORT, () => {
     console.log(`HTTP server luistert op poort ${PORT}`);
 });
 
-const PURPLE = { main: '#9b59b6', dark: '#7d3c98', light: '#bb8fce', accent: '#a569bd', soft: '#d2b4de' };
-const CASINO_GREEN = '#2ecc71';
-const CASINO_RED = '#e74c3c';
-const CASINO_GOLD = '#f1c40f';
+// Wilde Westen kleuren (bruin/zand)
+const PURPLE = { main: '#8B4513', dark: '#5D2E0C', light: '#C19A6B', accent: '#A0522D', soft: '#DEB887' };
 
 const CONFIG = {
     TOKEN: process.env.DISCORD_TOKEN,
     GITHUB_TOKEN: process.env.GITHUB_TOKEN,
     GIST_ID: process.env.GIST_ID || '',
-    SERVER_NAME: 'Familie Snus',
-    LOGO_URL: 'https://cdn.discordapp.com/attachments/1567554042039771136/1567660546663383102/40134efe-7805-4254-90b6-79de4620ed6a.png',
+    SERVER_NAME: 'Wilde Westen',
+    LOGO_URL: 'https://cdn.discordapp.com/attachments/1557498332262301716/1577429759615574096/ww_1.png?ex=6b108771&is=6b0f35f1&hm=934657bca7b81744dd10361c9921db19bbf97d81bd7ee73704700ede32cbe466&',
 
-    WELCOME_CHANNEL_ID: '1567280566041190410',
+    WELCOME_CHANNEL_ID: '1572718026573484166',
     VERIFY_CHANNEL_ID: '1567280670915436705',
     VERIFY_ROLE_ID: '1554510750092099690',
     VERIFY_BUTTON_ID: 'verify_click',
 
-    SNAP_CHANNEL_ID: '1567284467347751042',
-    SNAP_ROLE_ID: '1559951158951419954',
+    SNAP_CHANNEL_ID: '1576715831801417929',
+    SNAP_ROLE_ID: '1577431372321263687',
     SNAP_BUTTON_ID: 'snap_ping_click',
 
-    HONEYPOT_CHANNEL_ID: '1567295355740229733',
-    HONEYPOT_LOG_ID: '1567670737073078344',
+    HONEYPOT_CHANNEL_ID: '1576721046495559710',
+    HONEYPOT_LOG_ID: '1577430919701069927',
 
-    CALL_CHANNEL_ID: '1567542253633933402',
-    CALL_CATEGORY_ID: '1567297941146829040',
+    CALL_CHANNEL_ID: '1577430294342934608',
+    CALL_CATEGORY_ID: '1576716575250325604',
 
-    VERIFY_LOG_ID: '1567547632211988640',
-    SNAP_LOG_ID: '1567547761912578141',
-    CALL_LOG_ID: '1567547888119058562',
-    JOIN_LEAVE_LOG_ID: '1567549266635788370',
+    // Alle logs naar één kanaal
+    VERIFY_LOG_ID: '1577430919701069927',
+    SNAP_LOG_ID: '1577430919701069927',
+    CALL_LOG_ID: '1577430919701069927',
+    JOIN_LEAVE_LOG_ID: '1577430919701069927',
+    GIVEAWAY_LOG_ID: '1577430919701069927',
+    ROLE_MANAGER_LOG_ID: '1577430919701069927',
 
-    MEMBERS_LIST_CHANNEL_ID: '1567644680659927121',
-    CUSTOM_ROLE_PANEL_CHANNEL_ID: '1567647760382038086',
-    GIVEAWAY_CHANNEL_ID: '1567283972306636993',
-    GIVEAWAY_LOG_ID: '1567663764181098636',
-    ROLE_MANAGER_LOG_ID: '1567664373739163698',
+    MEMBERS_LIST_CHANNEL_ID: '1577430517782028348',
+    CUSTOM_ROLE_PANEL_CHANNEL_ID: '1577430673306685441',
+    GIVEAWAY_CHANNEL_ID: '1572726669658038365',
 
-    COUNTING_CHANNEL_ID: '1567875455921557574',
-    CASINO_CHANNEL_ID: '1567863335620321401',
-    CASINO_LEADERBOARD_CHANNEL_ID: '1567863557524033568',
+    COUNTING_CHANNEL_ID: '1577431611580878849',
 
-    CUSTOM_ROLE_MANAGER_ROLE_ID: '1567237645057261689',
-    GIVEAWAY_MANAGER_ROLE_ID: '1567237645057261689',
+    CUSTOM_ROLE_MANAGER_ROLE_ID: '1572007566341439518',
+    GIVEAWAY_MANAGER_ROLE_ID: '1572007566341439518',
 
     ANTI_LINK_TIMEOUT_MS: 60 * 60 * 1000,
     ANTI_LINK_WINDOW_MS: 60 * 1000,
@@ -83,51 +80,21 @@ const CONFIG = {
     EMPTY_CALL_TIMEOUT_MS: 60 * 60 * 1000,
     EMPTY_CALL_CHECK_MS: 5 * 60 * 1000,
 
-    ANTINUKE_ALLOWED_USERS: ['1033753872927293520', '1559586201348866050'],
+    ANTINUKE_ALLOWED_USERS: ['1033753872927293520'],
     ANTINUKE_LIMITS: { channelDelete: 3, roleDelete: 3, banAdd: 3, kickAdd: 3, memberRoleUpdate: 10 },
     ANTINUKE_WINDOW_MS: 10000,
-
-    CHIP_GIVER_ID: '1033753872927293520',
-
-    CASINO_EMBED_DELETE_AFTER_MS: 8000,
-
-    // CRASHER — 0.1 per seconde (rustig tempo)
-    CRASHER_TICK_MS: 1000,
-    CRASHER_STEP: 0.1,
-
-    // BALLOON — 10 stages met oplopende multipliers
-    BALLOON_STAGES: [
-        { multiplier: 1.2, popChance: 0.10 },
-        { multiplier: 1.5, popChance: 0.15 },
-        { multiplier: 2.0, popChance: 0.20 },
-        { multiplier: 3.0, popChance: 0.30 },
-        { multiplier: 4.0, popChance: 0.40 },
-        { multiplier: 5.0, popChance: 0.50 },
-        { multiplier: 7.0, popChance: 0.60 },
-        { multiplier: 10.0, popChance: 0.70 },
-        { multiplier: 15.0, popChance: 0.80 },
-        { multiplier: 25.0, popChance: 0.90 }
-    ],
 
     COUNTING_RESET_WAIT_MS: 4000,
 
     SAVE_MIN_INTERVAL_MS: 5000,
-    SAVE_DEBOUNCE_MS: 1500,
-
-    MAX_BET: 1000000
+    SAVE_DEBOUNCE_MS: 1500
 };
 
 let customRoles = [];
 let giveaways = {};
 let countingState = {};
-let casino = {};
-let crashGames = new Map();
-let balloonGames = new Map();
-let blackjackGames = new Map();
-let casinoPanelMessageId = null;
-let casinoLeaderboardMessageId = null;
 
-const GIST_FILE = 'zoet.json';
+const GIST_FILE = 'ww.json';
 let gistId = CONFIG.GIST_ID;
 let kickData = { total: 0 };
 let antinukeData = { enabled: true };
@@ -142,7 +109,7 @@ async function gistRequest(method, endpoint, body) {
         headers: {
             'Authorization': `Bearer ${CONFIG.GITHUB_TOKEN}`,
             'Accept': 'application/vnd.github+json',
-            'User-Agent': 'Familie-Snus-Bot',
+            'User-Agent': 'Wilde-Westen-Bot',
             'Content-Type': 'application/json'
         }
     };
@@ -164,13 +131,13 @@ async function initGist() {
             console.log(`Gist geladen: ${gistId}`);
         } else {
             const gist = await gistRequest('POST', '/gists', {
-                description: 'Familie Snus bot database',
+                description: 'Wilde Westen bot database',
                 public: false,
                 files: {
                     [GIST_FILE]: {
                         content: JSON.stringify({
                             kicks: { total: 0 }, antinuke: { enabled: true }, joinTimes: {}, customRoles: [],
-                            backups: {}, giveaways: {}, countingState: {}, casino: {}
+                            backups: {}, giveaways: {}, countingState: {}
                         }, null, 2)
                     }
                 }
@@ -199,10 +166,9 @@ async function loadFromGist() {
             if (data.backups) backups = data.backups;
             if (data.giveaways) giveaways = data.giveaways;
             if (data.countingState) countingState = data.countingState;
-            if (data.casino) casino = data.casino;
         }
     } catch (err) { console.error('Fout bij laden database:', err.message); }
-    console.log(`Database geladen: kicks=${kickData.total}, antinuke=${antinukeData.enabled}, customRoles=${customRoles.length}, giveaways=${Object.keys(giveaways).length}, casino=${Object.keys(casino).length}`);
+    console.log(`Database geladen: kicks=${kickData.total}, antinuke=${antinukeData.enabled}, customRoles=${customRoles.length}, giveaways=${Object.keys(giveaways).length}`);
 }
 
 // --- GIST SAVE MET DEBOUNCE ---
@@ -236,7 +202,7 @@ async function flushSaveToGist() {
         await gistRequest('PATCH', `/gists/${gistId}`, {
             files: { [GIST_FILE]: { content: JSON.stringify({
                 kicks: kickData, antinuke: antinukeData, joinTimes, customRoles,
-                backups, giveaways, countingState, casino
+                backups, giveaways, countingState
             }, null, 2) } }
         });
     } catch (err) {
@@ -387,11 +353,6 @@ async function sendLog(guild, channelId, { title, description, color, thumbnail 
     } catch (err) {}
 }
 
-function scheduleDelete(message, ms = CONFIG.CASINO_EMBED_DELETE_AFTER_MS) {
-    if (!message) return;
-    setTimeout(() => { message.delete().catch(() => {}); }, ms);
-}
-
 function buildHoneypotEmbed() {
     return new EmbedBuilder()
         .setTitle('🍯 Dit is een honeypot kanaal!')
@@ -430,9 +391,9 @@ function buildMembersEmbed(guild) {
     }
     if (body.trim() === '') body = '_Nog geen rollen in de database._';
     return new EmbedBuilder()
-        .setTitle('Familie Snus Ledenlijst')
+        .setTitle('Wilde Westen Ledenlijst')
         .setColor(PURPLE.main)
-        .setDescription(`**Totale Familie Snus: ${uniqueMembers.size} leden**\n\n${body}`.slice(0, 4096))
+        .setDescription(`**Totale Wilde Westen: ${uniqueMembers.size} leden**\n\n${body}`.slice(0, 4096))
         .setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL })
         .setThumbnail(CONFIG.LOGO_URL).setTimestamp();
 }
@@ -470,7 +431,7 @@ function buildCustomRolePanelEmbed() {
     }
     return new EmbedBuilder()
         .setTitle('Custom Roles Beheer')
-        .setDescription('Beheer hier de custom rollen van **Familie Snus**.\n\n**Huidige custom rollen:**\n' + list + '\n\nAlleen leden met de rol manager kunnen rollen beheren.')
+        .setDescription('Beheer hier de custom rollen van **Wilde Westen**.\n\n**Huidige custom rollen:**\n' + list + '\n\nAlleen leden met de rol manager kunnen rollen beheren.')
         .setColor(PURPLE.main).setThumbnail(CONFIG.LOGO_URL).setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL }).setTimestamp();
 }
 
@@ -609,503 +570,6 @@ async function handleCountingMessage(message) {
     await updateCountingEmbed(state);
 }
 
-// --- CASINO ---
-function getCasinoUser(userId) {
-    if (!casino[userId]) casino[userId] = { chips: 100, wins: 0, losses: 0, gamesPlayed: 0 };
-    return casino[userId];
-}
-function resetCasinoUser(userId) { casino[userId] = { chips: 100, wins: 0, losses: 0, gamesPlayed: 0 }; return casino[userId]; }
-
-function buildCasinoPanelEmbed() {
-    return new EmbedBuilder()
-        .setTitle('Familie Snus Casino')
-        .setDescription('**Welkom in het casino!**\n\nIedereen begint met **100 chips**.\n\n**Games:**\n• `/blackjack <inzet>` (max 1.000.000)\n• `/roulette <inzet> <kleur>` (max 1.000.000)\n• `/crasher <inzet> [auto_cashout]` (max 1.000.000)\n• `/balloon <inzet>` (max 1.000.000)\n\n**Beloningen:**\n• Blackjack: 2x\n• Roulette rood/zwart: 2x\n• Roulette groen: 14x\n• Crasher: tot 25x (crash kan elk moment)\n• Balloon: tot 25x (10 stages, pomp of cash out)\n\n**Tip:** Bekijk je chips met `/chips`.')
-        .setColor(CASINO_GOLD).setThumbnail(CONFIG.LOGO_URL).setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL }).setTimestamp();
-}
-
-function buildCasinoLeaderboardEmbed() {
-    const entries = Object.entries(casino).map(([id, data]) => ({ id, ...data })).sort((a, b) => b.chips - a.chips).slice(0, 10);
-    let body = '';
-    if (entries.length === 0) body = '_Nog geen spelers._';
-    else {
-        const medals = ['🥇', '🥈', '🥉'];
-        entries.forEach((e, i) => { body += `${medals[i] || `**${i + 1}.**`} <@${e.id}> — **${e.chips} chips**\n`; });
-    }
-    return new EmbedBuilder().setTitle('Casino Leaderboard — Top 10').setDescription(`**Rijkste spelers:**\n\n${body}`).setColor(CASINO_GOLD).setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL }).setTimestamp();
-}
-
-async function updateCasinoLeaderboard() {
-    try {
-        const channel = await client.channels.fetch(CONFIG.CASINO_LEADERBOARD_CHANNEL_ID).catch(() => null);
-        if (!channel || !channel.isTextBased()) return;
-        const payload = { embeds: [buildCasinoLeaderboardEmbed()] };
-        if (casinoLeaderboardMessageId) {
-            try { const m = await channel.messages.fetch(casinoLeaderboardMessageId); await m.edit(payload); return; }
-            catch (e) { casinoLeaderboardMessageId = null; }
-        }
-        try { const fetched = await channel.messages.fetch({ limit: 20 }); for (const m of fetched.filter(m => m.author.id === client.user.id).values()) await m.delete().catch(() => {}); } catch (e) {}
-        const sent = await channel.send(payload);
-        casinoLeaderboardMessageId = sent.id;
-    } catch (err) {}
-}
-
-async function updateCasinoPanel() {
-    try {
-        const channel = await client.channels.fetch(CONFIG.CASINO_CHANNEL_ID).catch(() => null);
-        if (!channel || !channel.isTextBased()) return;
-        const payload = { embeds: [buildCasinoPanelEmbed()] };
-        if (casinoPanelMessageId) {
-            try { const m = await channel.messages.fetch(casinoPanelMessageId); await m.edit(payload); return; }
-            catch (e) { casinoPanelMessageId = null; }
-        }
-        try { const fetched = await channel.messages.fetch({ limit: 20 }); for (const m of fetched.filter(m => m.author.id === client.user.id).values()) await m.delete().catch(() => {}); } catch (e) {}
-        const sent = await channel.send(payload);
-        casinoPanelMessageId = sent.id;
-    } catch (err) {}
-}
-
-// --- BLACKJACK ---
-const BJ_SUITS = ['♠️', '♥️', '♦️', '♣️'];
-const BJ_RANKS = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-const bjDraw = () => ({ suit: BJ_SUITS[Math.floor(Math.random() * 4)], rank: BJ_RANKS[Math.floor(Math.random() * 13)] });
-const bjVal = (c) => c.rank === 'A' ? 11 : ['J', 'Q', 'K'].includes(c.rank) ? 10 : parseInt(c.rank, 10);
-const bjTotal = (h) => { let t = 0, a = 0; for (const c of h) { t += bjVal(c); if (c.rank === 'A') a++; } while (t > 21 && a > 0) { t -= 10; a--; } return t; };
-
-function bjHandStr(hand) {
-    if (!hand || hand.length === 0) return '_geen kaarten_';
-    return hand.map(c => `\`${c.rank}${c.suit}\``).join(' ');
-}
-function bjDealerHidden(dealer) {
-    if (!dealer || dealer.length === 0) return '_geen kaarten_';
-    const first = `\`${dealer[0].rank}${dealer[0].suit}\``;
-    const rest = dealer.slice(1).map(() => '`🂠`').join(' ');
-    return `${first} ${rest}`;
-}
-function bjBuildEmbed(game, status, color, revealDealer = false) {
-    const pt = bjTotal(game.player);
-    const dt = bjTotal(game.dealer);
-    let dealerLine, dealerTotal;
-    if (revealDealer) { dealerLine = bjHandStr(game.dealer); dealerTotal = `${dt}`; }
-    else { dealerLine = bjDealerHidden(game.dealer); dealerTotal = `${bjVal(game.dealer[0])} + ?`; }
-    return new EmbedBuilder()
-        .setTitle('Blackjack')
-        .setColor(color || CASINO_GOLD)
-        .addFields(
-            { name: 'Dealer', value: `${dealerLine}\nTotaal: **${dealerTotal}**`, inline: false },
-            { name: `Jouw hand (${pt})`, value: bjHandStr(game.player), inline: false },
-            { name: 'Inzet', value: `${game.bet} chips`, inline: true },
-            { name: 'Resultaat', value: status, inline: true }
-        );
-}
-function bjBuildRows(gameId) {
-    return [new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId(`bj_hit_${gameId}`).setLabel('Hit').setStyle(ButtonStyle.Primary),
-        new ButtonBuilder().setCustomId(`bj_stand_${gameId}`).setLabel('Stand').setStyle(ButtonStyle.Success)
-    )];
-}
-
-async function finishBlackjack(interaction, game, reason, isUpdate = false) {
-    game.finished = true;
-    blackjackGames.delete(game.id || '');
-    const pt = bjTotal(game.player);
-    let result, payout, color;
-    if (reason === 'player_blackjack') { result = '**BLACKJACK!** Je wint 2x.'; payout = game.bet * 2; color = CASINO_GREEN; }
-    else if (pt > 21) { result = `**Bust.** Je hebt **${pt}**. Je verliest.`; payout = 0; color = CASINO_RED; }
-    else {
-        while (bjTotal(game.dealer) < 17) game.dealer.push(bjDraw());
-        const dt = bjTotal(game.dealer);
-        if (dt > 21) { result = `**Dealer bust** (${dt}). Je wint!`; payout = game.bet * 2; color = CASINO_GREEN; }
-        else if (pt > dt) { result = `**Je wint.** Jij **${pt}** vs dealer **${dt}**.`; payout = game.bet * 2; color = CASINO_GREEN; }
-        else if (pt < dt) { result = `**Je verliest.** Jij **${pt}** vs dealer **${dt}**.`; payout = 0; color = CASINO_RED; }
-        else { result = `**Gelijkspel.** Beide **${pt}**. Inzet terug.`; payout = game.bet; color = CASINO_GOLD; }
-    }
-    const user = getCasinoUser(game.userId);
-    user.chips += payout;
-    if (payout > game.bet) user.wins += 1;
-    else if (payout === 0) user.losses += 1;
-    user.gamesPlayed += 1;
-    await saveToGist();
-
-    const embed = bjBuildEmbed(game, result, color, true);
-    await updateCasinoLeaderboard();
-    await updateCasinoPanel();
-
-    let sentMsg;
-    if (isUpdate) { sentMsg = await interaction.update({ embeds: [embed], components: [] }).catch(() => null); }
-    else { sentMsg = await interaction.reply({ embeds: [embed], fetchReply: true }).catch(() => null); }
-    scheduleDelete(sentMsg, CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-}
-
-async function playBlackjack(interaction, bet) {
-    const user = getCasinoUser(interaction.user.id);
-    if (user.chips <= 0) {
-        const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('casino_reset').setLabel('Reset naar 100 chips').setStyle(ButtonStyle.Success));
-        return interaction.reply({ content: 'Je hebt 0 chips. Reset naar 100 chips.', components: [row], flags: MessageFlags.Ephemeral });
-    }
-    if (bet < 1) return interaction.reply({ content: 'Minstens 1 chip.', flags: MessageFlags.Ephemeral });
-    if (bet > user.chips) return interaction.reply({ content: `Je hebt maar ${user.chips} chips.`, flags: MessageFlags.Ephemeral });
-
-    const player = [bjDraw(), bjDraw()];
-    const dealer = [bjDraw(), bjDraw()];
-    user.chips -= bet;
-    await saveToGist();
-
-    const gameId = `${interaction.user.id}_${Date.now()}`;
-    const game = { id: gameId, userId: interaction.user.id, bet, player, dealer, finished: false };
-    blackjackGames.set(gameId, game);
-
-    if (bjTotal(player) === 21) return finishBlackjack(interaction, game, 'player_blackjack', false);
-
-    await interaction.reply({
-        embeds: [bjBuildEmbed(game, 'Kies Hit of Stand.', CASINO_GOLD)],
-        components: bjBuildRows(gameId)
-    });
-}
-
-async function handleBjHit(interaction, gameId) {
-    const game = blackjackGames.get(gameId);
-    if (!game) return interaction.reply({ content: 'Deze game is verlopen.', flags: MessageFlags.Ephemeral });
-    if (game.userId !== interaction.user.id) return interaction.reply({ content: 'Dit is niet jouw game.', flags: MessageFlags.Ephemeral });
-    if (game.finished) return interaction.reply({ content: 'Deze game is al klaar.', flags: MessageFlags.Ephemeral });
-
-    game.player.push(bjDraw());
-    const pt = bjTotal(game.player);
-    if (pt > 21) return finishBlackjack(interaction, game, 'player_bust', true);
-    if (pt === 21) return finishBlackjack(interaction, game, 'player_stand', true);
-
-    return interaction.update({
-        embeds: [bjBuildEmbed(game, 'Kies Hit of Stand.', CASINO_GOLD)],
-        components: bjBuildRows(gameId)
-    });
-}
-
-async function handleBjStand(interaction, gameId) {
-    const game = blackjackGames.get(gameId);
-    if (!game) return interaction.reply({ content: 'Deze game is verlopen.', flags: MessageFlags.Ephemeral });
-    if (game.userId !== interaction.user.id) return interaction.reply({ content: 'Dit is niet jouw game.', flags: MessageFlags.Ephemeral });
-    if (game.finished) return interaction.reply({ content: 'Deze game is al klaar.', flags: MessageFlags.Ephemeral });
-    return finishBlackjack(interaction, game, 'player_stand', true);
-}
-
-// --- ROULETTE ---
-async function playRoulette(interaction, bet, choice) {
-    const user = getCasinoUser(interaction.user.id);
-    if (user.chips <= 0) {
-        const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('casino_reset').setLabel('Reset naar 100 chips').setStyle(ButtonStyle.Success));
-        return interaction.reply({ content: 'Je hebt 0 chips. Reset naar 100 chips.', components: [row], flags: MessageFlags.Ephemeral });
-    }
-    if (bet < 1) return interaction.reply({ content: 'Minstens 1 chip.', flags: MessageFlags.Ephemeral });
-    if (bet > user.chips) return interaction.reply({ content: `Je hebt maar ${user.chips} chips.`, flags: MessageFlags.Ephemeral });
-
-    const c = choice.toLowerCase();
-    if (!['rood', 'zwart', 'groen'].includes(c)) return interaction.reply({ content: 'Kies rood, zwart of groen.', flags: MessageFlags.Ephemeral });
-
-    user.chips -= bet;
-    const n = Math.floor(Math.random() * 37);
-    const isGreen = n === 0;
-    const redNumbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36];
-    const isRed = !isGreen && redNumbers.includes(n);
-
-    let result, payout, color;
-    if (isGreen) {
-        color = CASINO_GREEN; result = `${n} GROEN!`;
-        if (c === 'groen') { payout = bet * 14; result += ' Je wint 14x!'; }
-        else { payout = 0; result += ' Je verliest.'; color = CASINO_RED; }
-    } else if (isRed) {
-        color = CASINO_RED; result = `${n} ROOD!`;
-        if (c === 'rood') { payout = bet * 2; result += ' Je wint 2x!'; color = CASINO_GREEN; }
-        else { payout = 0; result += ' Je verliest.'; }
-    } else {
-        color = '#2b2b2b'; result = `${n} ZWART!`;
-        if (c === 'zwart') { payout = bet * 2; result += ' Je wint 2x!'; color = CASINO_GREEN; }
-        else { payout = 0; result += ' Je verliest.'; }
-    }
-
-    const newChips = Math.max(0, user.chips + payout);
-    casino[interaction.user.id] = { chips: newChips, wins: user.wins + (payout > bet ? 1 : 0), losses: user.losses + (payout === 0 ? 1 : 0), gamesPlayed: user.gamesPlayed + 1 };
-    await saveToGist();
-
-    const embed = new EmbedBuilder()
-        .setTitle('Roulette')
-        .setDescription(`**${result}**\n\n**Jouw keuze:** ${c}\n**Inzet:** ${bet} chips\n**Uitbetaling:** ${payout} chips\n**Nieuwe balans:** ${newChips} chips`)
-        .setColor(color).setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL }).setTimestamp();
-
-    const sentMsg = await interaction.reply({ embeds: [embed], fetchReply: true });
-    scheduleDelete(sentMsg, CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-    await updateCasinoLeaderboard();
-    await updateCasinoPanel();
-}
-
-// --- CRASHER ---
-function buildCrasherEmbed(game, multiplier, status, color) {
-    return new EmbedBuilder()
-        .setTitle('Crasher')
-        .setDescription(
-            `**Inzet:** ${game.bet} chips\n` +
-            `**Huidige multiplier:** **${multiplier.toFixed(2)}x**\n` +
-            `**Mogelijke winst:** ${Math.floor(game.bet * multiplier)} chips\n` +
-            (game.autoCashout ? `**Auto cashout:** ${game.autoCashout.toFixed(2)}x\n` : '') +
-            `\n${status}`
-        )
-        .setColor(color || (multiplier >= 3 ? CASINO_GREEN : multiplier >= 2 ? CASINO_GOLD : PURPLE.main))
-        .setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL }).setTimestamp();
-}
-function buildCrasherRows(gameId, active) {
-    if (!active) return [];
-    return [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`crash_cashout_${gameId}`).setLabel('Cash Out').setStyle(ButtonStyle.Success))];
-}
-
-async function playCrasher(interaction, bet, autoCashout = null) {
-    const user = getCasinoUser(interaction.user.id);
-    if (user.chips <= 0) {
-        const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('casino_reset').setLabel('Reset naar 100 chips').setStyle(ButtonStyle.Success));
-        return interaction.reply({ content: 'Je hebt 0 chips. Reset naar 100 chips.', components: [row], flags: MessageFlags.Ephemeral });
-    }
-    if (bet < 1) return interaction.reply({ content: 'Minstens 1 chip.', flags: MessageFlags.Ephemeral });
-    if (bet > user.chips) return interaction.reply({ content: `Je hebt maar ${user.chips} chips.`, flags: MessageFlags.Ephemeral });
-    if (autoCashout !== null && (autoCashout < 1.1 || autoCashout > 25)) {
-        return interaction.reply({ content: 'Auto cashout moet tussen **1.10x** en **25.00x** liggen.', flags: MessageFlags.Ephemeral });
-    }
-
-    user.chips -= bet;
-    await saveToGist();
-
-    const gameId = `${interaction.user.id}_${Date.now()}`;
-    const crashPoint = (Math.random() * 23.5) + 1.5;
-    const game = { userId: interaction.user.id, bet, multiplier: 1.00, crashPoint, autoCashout, finished: false, interval: null };
-    crashGames.set(gameId, game);
-
-    await interaction.reply({
-        embeds: [buildCrasherEmbed(game, 1.00, 'Klik op **Cash Out** voordat de multiplier crasht!')],
-        components: buildCrasherRows(gameId, true)
-    });
-
-    const message = await interaction.fetchReply();
-
-    game.interval = setInterval(async () => {
-        if (game.finished) { clearInterval(game.interval); return; }
-        game.multiplier = Math.round((game.multiplier + CONFIG.CRASHER_STEP) * 100) / 100;
-
-        if (game.autoCashout !== null && game.multiplier >= game.autoCashout && game.multiplier < game.crashPoint) {
-            game.finished = true;
-            clearInterval(game.interval);
-            crashGames.delete(gameId);
-            const winnings = Math.floor(game.bet * game.autoCashout);
-            const u = getCasinoUser(game.userId);
-            u.chips += winnings;
-            u.wins += 1;
-            u.gamesPlayed += 1;
-            await saveToGist();
-            const finalEmbed = buildCrasherEmbed(game, game.autoCashout, `**Auto Cash Out!** Je wint **${winnings} chips** op **${game.autoCashout.toFixed(2)}x**!`, CASINO_GREEN);
-            await message.edit({ embeds: [finalEmbed], components: [] }).catch(() => {});
-            scheduleDelete(message, CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-            await updateCasinoLeaderboard();
-            await updateCasinoPanel();
-            return;
-        }
-
-        if (game.multiplier >= game.crashPoint || game.multiplier >= 25) {
-            game.finished = true;
-            clearInterval(game.interval);
-            crashGames.delete(gameId);
-            const u = getCasinoUser(game.userId);
-            u.losses += 1;
-            u.gamesPlayed += 1;
-            await saveToGist();
-            const finalEmbed = buildCrasherEmbed(game, game.multiplier, `**CRASH!** De multiplier klapte op **${game.crashPoint.toFixed(2)}x**. Je verliest **${game.bet} chips**.`, CASINO_RED);
-            await message.edit({ embeds: [finalEmbed], components: [] }).catch(() => {});
-            scheduleDelete(message, CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-            await updateCasinoLeaderboard();
-            await updateCasinoPanel();
-            return;
-        }
-
-        await message.edit({ embeds: [buildCrasherEmbed(game, game.multiplier, 'Klik op **Cash Out** voordat de multiplier crasht!')], components: buildCrasherRows(gameId, true) }).catch(() => {});
-    }, CONFIG.CRASHER_TICK_MS);
-}
-
-async function handleCrashCashout(interaction, gameId) {
-    const game = crashGames.get(gameId);
-    if (!game) return interaction.reply({ content: 'Deze game is verlopen.', flags: MessageFlags.Ephemeral });
-    if (game.userId !== interaction.user.id) return interaction.reply({ content: 'Dit is niet jouw game.', flags: MessageFlags.Ephemeral });
-    game.finished = true;
-    clearInterval(game.interval);
-    crashGames.delete(gameId);
-    const winnings = Math.floor(game.bet * game.multiplier);
-    const u = getCasinoUser(game.userId);
-    u.chips += winnings;
-    u.wins += 1;
-    u.gamesPlayed += 1;
-    await saveToGist();
-    const finalEmbed = buildCrasherEmbed(game, game.multiplier, `**Cash Out!** Je wint **${winnings} chips** op **${game.multiplier.toFixed(2)}x**!`, CASINO_GREEN);
-    await interaction.update({ embeds: [finalEmbed], components: [] });
-    scheduleDelete(await interaction.fetchReply().catch(() => null), CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-    await updateCasinoLeaderboard();
-    await updateCasinoPanel();
-}
-
-// --- BALLOON GAME ---
-const BALLOON_POPPED = '💥';
-const BALLOON_CASHED = '💰';
-
-function buildBalloonBar(stage) {
-    const filled = stage;
-    const empty = CONFIG.BALLOON_STAGES.length - stage;
-    return '█'.repeat(Math.max(0, filled)) + '░'.repeat(Math.max(0, empty));
-}
-
-function buildBalloonEmbed(game, phase = 'active') {
-    const stageIdx = game.stage;
-    const stage = CONFIG.BALLOON_STAGES[stageIdx];
-    const currentMultiplier = game.stage === 0 ? 1.00 : CONFIG.BALLOON_STAGES[game.stage - 1].multiplier;
-    const nextMultiplier = stage ? stage.multiplier : null;
-    const nextPopChance = stage ? stage.popChance : null;
-
-    let title, statusLine, color;
-    if (phase === 'active') {
-        title = `🎈 Balloon — Stage ${stageIdx}/10`;
-        statusLine = stageIdx === 0
-            ? 'Klik **Pump** om te beginnen, of **Cash Out** om te stoppen.'
-            : `Volgende pump: **${nextMultiplier.toFixed(1)}x** (kans op knallen: **${(nextPopChance * 100).toFixed(0)}%**)`;
-        color = stageIdx >= 7 ? CASINO_RED : stageIdx >= 4 ? CASINO_GOLD : PURPLE.main;
-    } else if (phase === 'popped') {
-        title = `${BALLOON_POPPED} BALLOON GEKNALT!`;
-        statusLine = `De ballon knalde op stage **${stageIdx}**. Je verliest **${game.bet} chips**.`;
-        color = CASINO_RED;
-    } else {
-        title = `${BALLOON_CASHED} Balloon — Cash Out`;
-        statusLine = `Je bent veilig gestopt op stage **${stageIdx}** met **${currentMultiplier.toFixed(1)}x**!`;
-        color = CASINO_GREEN;
-    }
-
-    const bar = buildBalloonBar(stageIdx);
-    const currentWin = Math.floor(game.bet * currentMultiplier);
-
-    return new EmbedBuilder()
-        .setTitle(title)
-        .setColor(color)
-        .setDescription(
-            `${bar}\n\n` +
-            `**Huidige multiplier:** **${currentMultiplier.toFixed(1)}x**\n` +
-            `**Huidige winst:** ${currentWin} chips\n` +
-            `**Inzet:** ${game.bet} chips\n` +
-            (phase === 'active' ? `\n${statusLine}\n\n**Stages:**\n${CONFIG.BALLOON_STAGES.map((s, i) => {
-                const mark = i < stageIdx ? '✅' : i === stageIdx ? '👉' : '⬜';
-                return `${mark} ${i + 1}. ${s.multiplier.toFixed(1)}x (${(s.popChance * 100).toFixed(0)}% kans)`;
-            }).join('\n')}` : `\n${statusLine}`)
-        )
-        .setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL }).setTimestamp();
-}
-
-function buildBalloonRows(gameId, active) {
-    if (!active) return [];
-    const stageIdx = balloonGames.get(gameId)?.stage || 0;
-    const atMax = stageIdx >= CONFIG.BALLOON_STAGES.length;
-    if (atMax) return [new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(`balloon_cashout_${gameId}`).setLabel('Cash Out').setStyle(ButtonStyle.Success))];
-    return [new ActionRowBuilder().addComponents(
-        new ButtonBuilder().setCustomId(`balloon_pump_${gameId}`).setLabel(`Pump (stage ${stageIdx + 1})`).setStyle(ButtonStyle.Primary),
-        new ButtonBuilder().setCustomId(`balloon_cashout_${gameId}`).setLabel('Cash Out').setStyle(ButtonStyle.Success)
-    )];
-}
-
-async function playBalloon(interaction, bet) {
-    const user = getCasinoUser(interaction.user.id);
-    if (user.chips <= 0) {
-        const row = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId('casino_reset').setLabel('Reset naar 100 chips').setStyle(ButtonStyle.Success));
-        return interaction.reply({ content: 'Je hebt 0 chips. Reset naar 100 chips.', components: [row], flags: MessageFlags.Ephemeral });
-    }
-    if (bet < 1) return interaction.reply({ content: 'Minstens 1 chip.', flags: MessageFlags.Ephemeral });
-    if (bet > user.chips) return interaction.reply({ content: `Je hebt maar ${user.chips} chips.`, flags: MessageFlags.Ephemeral });
-
-    user.chips -= bet;
-    await saveToGist();
-
-    const gameId = `${interaction.user.id}_${Date.now()}`;
-    const game = { userId: interaction.user.id, bet, stage: 0, finished: false };
-    balloonGames.set(gameId, game);
-
-    await interaction.reply({
-        embeds: [buildBalloonEmbed(game, 'active')],
-        components: buildBalloonRows(gameId, true)
-    });
-}
-
-async function handleBalloonPump(interaction, gameId) {
-    const game = balloonGames.get(gameId);
-    if (!game) return interaction.reply({ content: 'Deze game is verlopen.', flags: MessageFlags.Ephemeral });
-    if (game.userId !== interaction.user.id) return interaction.reply({ content: 'Dit is niet jouw game.', flags: MessageFlags.Ephemeral });
-    if (game.finished) return interaction.reply({ content: 'Deze game is al klaar.', flags: MessageFlags.Ephemeral });
-    if (game.stage >= CONFIG.BALLOON_STAGES.length) return interaction.reply({ content: 'Max stage bereikt! Cash out nu.', flags: MessageFlags.Ephemeral });
-
-    const nextStage = CONFIG.BALLOON_STAGES[game.stage];
-    const popChance = nextStage.popChance;
-    const popped = Math.random() < popChance;
-
-    if (popped) {
-        game.finished = true;
-        balloonGames.delete(gameId);
-        const u = getCasinoUser(game.userId);
-        u.losses += 1;
-        u.gamesPlayed += 1;
-        await saveToGist();
-        const embed = buildBalloonEmbed(game, 'popped');
-        await interaction.update({ embeds: [embed], components: [] });
-        scheduleDelete(await interaction.fetchReply().catch(() => null), CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-        await updateCasinoLeaderboard();
-        await updateCasinoPanel();
-        return;
-    }
-
-    game.stage += 1;
-    const u = getCasinoUser(game.userId);
-
-    if (game.stage >= CONFIG.BALLOON_STAGES.length) {
-        game.finished = true;
-        balloonGames.delete(gameId);
-        const finalMult = CONFIG.BALLOON_STAGES[CONFIG.BALLOON_STAGES.length - 1].multiplier;
-        const winnings = Math.floor(game.bet * finalMult);
-        u.chips += winnings;
-        u.wins += 1;
-        u.gamesPlayed += 1;
-        await saveToGist();
-        const embed = buildBalloonEmbed(game, 'cashed');
-        await interaction.update({ embeds: [embed], components: [] });
-        scheduleDelete(await interaction.fetchReply().catch(() => null), CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-        await updateCasinoLeaderboard();
-        await updateCasinoPanel();
-        return;
-    }
-
-    await interaction.update({
-        embeds: [buildBalloonEmbed(game, 'active')],
-        components: buildBalloonRows(gameId, true)
-    });
-}
-
-async function handleBalloonCashout(interaction, gameId) {
-    const game = balloonGames.get(gameId);
-    if (!game) return interaction.reply({ content: 'Deze game is verlopen.', flags: MessageFlags.Ephemeral });
-    if (game.userId !== interaction.user.id) return interaction.reply({ content: 'Dit is niet jouw game.', flags: MessageFlags.Ephemeral });
-    if (game.finished) return interaction.reply({ content: 'Deze game is al klaar.', flags: MessageFlags.Ephemeral });
-
-    game.finished = true;
-    balloonGames.delete(gameId);
-
-    const currentMult = game.stage === 0 ? 1.00 : CONFIG.BALLOON_STAGES[game.stage - 1].multiplier;
-    const winnings = Math.floor(game.bet * currentMult);
-    const u = getCasinoUser(game.userId);
-    u.chips += winnings;
-    if (currentMult > 1) u.wins += 1;
-    u.gamesPlayed += 1;
-    await saveToGist();
-
-    const embed = buildBalloonEmbed(game, 'cashed');
-    await interaction.update({ embeds: [embed], components: [] });
-    scheduleDelete(await interaction.fetchReply().catch(() => null), CONFIG.CASINO_EMBED_DELETE_AFTER_MS);
-    await updateCasinoLeaderboard();
-    await updateCasinoPanel();
-}
-
 // --- GIVEAWAY ---
 function buildGiveawayEmbed(gw) {
     return new EmbedBuilder()
@@ -1201,7 +665,7 @@ async function createBackup(guild, user) {
             JOIN_LEAVE_LOG_ID: CONFIG.JOIN_LEAVE_LOG_ID, MEMBERS_LIST_CHANNEL_ID: CONFIG.MEMBERS_LIST_CHANNEL_ID,
             CUSTOM_ROLE_PANEL_CHANNEL_ID: CONFIG.CUSTOM_ROLE_PANEL_CHANNEL_ID, CUSTOM_ROLE_MANAGER_ROLE_ID: CONFIG.CUSTOM_ROLE_MANAGER_ROLE_ID,
             GIVEAWAY_CHANNEL_ID: CONFIG.GIVEAWAY_CHANNEL_ID, GIVEAWAY_LOG_ID: CONFIG.GIVEAWAY_LOG_ID, ROLE_MANAGER_LOG_ID: CONFIG.ROLE_MANAGER_LOG_ID,
-            COUNTING_CHANNEL_ID: CONFIG.COUNTING_CHANNEL_ID, CASINO_CHANNEL_ID: CONFIG.CASINO_CHANNEL_ID, CASINO_LEADERBOARD_CHANNEL_ID: CONFIG.CASINO_LEADERBOARD_CHANNEL_ID
+            COUNTING_CHANNEL_ID: CONFIG.COUNTING_CHANNEL_ID
         },
         customRoles: JSON.parse(JSON.stringify(customRoles))
     };
@@ -1347,7 +811,6 @@ client.once('ready', async () => {
     if (guild) { updateStatus(guild); await setupCallCategory(guild).catch(() => {}); }
 
     try {
-        const MAX = CONFIG.MAX_BET;
         const commands = [
             new SlashCommandBuilder().setName('clear').setDescription('Verwijder berichten').addIntegerOption(o => o.setName('amount').setDescription('1-100').setRequired(true).setMinValue(1).setMaxValue(100)).setDefaultMemberPermissions(PermissionFlagsBits.ManageMessages),
             new SlashCommandBuilder().setName('antinuke').setDescription('Anti-nuke aan/uit').addStringOption(o => o.setName('actie').setDescription('enable of disable').setRequired(true).addChoices({ name: 'enable', value: 'enable' }, { name: 'disable', value: 'disable' })),
@@ -1356,13 +819,7 @@ client.once('ready', async () => {
             new SlashCommandBuilder().setName('createbackup').setDescription('Maak backup'),
             new SlashCommandBuilder().setName('loadbackup').setDescription('Laad backup').addStringOption(o => o.setName('id').setDescription('Backup ID').setRequired(true)),
             new SlashCommandBuilder().setName('giveaway').setDescription('Start giveaway').addStringOption(o => o.setName('prijs').setDescription('Prijs').setRequired(true)).addStringOption(o => o.setName('duur').setDescription('10s, 1u, 1d, 2d').setRequired(true)).addIntegerOption(o => o.setName('winnaars').setDescription('Aantal').setRequired(false).setMinValue(1).setMaxValue(10)),
-            new SlashCommandBuilder().setName('resetgame').setDescription('Reset een spel').addStringOption(o => o.setName('game').setDescription('Welk spel?').setRequired(true).addChoices({ name: 'Tel Spel', value: 'counting' })),
-            new SlashCommandBuilder().setName('blackjack').setDescription('Speel blackjack').addIntegerOption(o => o.setName('inzet').setDescription('Chips').setRequired(true).setMinValue(1).setMaxValue(MAX)),
-            new SlashCommandBuilder().setName('roulette').setDescription('Speel roulette').addIntegerOption(o => o.setName('inzet').setDescription('Chips').setRequired(true).setMinValue(1).setMaxValue(MAX)).addStringOption(o => o.setName('kleur').setDescription('rood, zwart of groen').setRequired(true).addChoices({ name: 'rood', value: 'rood' }, { name: 'zwart', value: 'zwart' }, { name: 'groen', value: 'groen' })),
-            new SlashCommandBuilder().setName('crasher').setDescription('Speel crasher').addIntegerOption(o => o.setName('inzet').setDescription('Chips').setRequired(true).setMinValue(1).setMaxValue(MAX)).addNumberOption(o => o.setName('auto_cashout').setDescription('Optioneel: cash out op deze multiplier (1.1 - 25)').setRequired(false).setMinValue(1.1).setMaxValue(25)),
-            new SlashCommandBuilder().setName('balloon').setDescription('Speel de ballon game (10 stages, pomp of cash out)').addIntegerOption(o => o.setName('inzet').setDescription('Chips').setRequired(true).setMinValue(1).setMaxValue(MAX)),
-            new SlashCommandBuilder().setName('chips').setDescription('Bekijk je chips'),
-            new SlashCommandBuilder().setName('givechips').setDescription('Geef chips aan een gebruiker').addUserOption(o => o.setName('user').setDescription('Ontvanger').setRequired(true)).addIntegerOption(o => o.setName('amount').setDescription('Aantal chips').setRequired(true).setMinValue(1).setMaxValue(100000000))
+            new SlashCommandBuilder().setName('resetgame').setDescription('Reset een spel').addStringOption(o => o.setName('game').setDescription('Welk spel?').setRequired(true).addChoices({ name: 'Tel Spel', value: 'counting' }))
         ].map(c => c.toJSON());
 
         console.log(`Aantal commands: ${commands.length}`);
@@ -1374,9 +831,9 @@ client.once('ready', async () => {
     try {
         const verifyChannel = await client.channels.fetch(CONFIG.VERIFY_CHANNEL_ID);
         if (verifyChannel) {
-            await cleanupOldPanels(verifyChannel, 'Welkom bij Familie Snus');
+            await cleanupOldPanels(verifyChannel, 'Welkom bij Wilde Westen');
             const verifyCount = await countRoleMembers(verifyChannel.guild, CONFIG.VERIFY_ROLE_ID, true);
-            const embed = new EmbedBuilder().setTitle('Familie Snus Verification').setDescription('Welkom bij Familie Snus!\n\nKlik op de knop hieronder om jezelf te verifiëren.').setColor(PURPLE.main).setThumbnail(CONFIG.LOGO_URL);
+            const embed = new EmbedBuilder().setTitle('Wilde Westen Verification').setDescription('Welkom bij Wilde Westen!\n\nKlik op de knop hieronder om jezelf te verifiëren.').setColor(PURPLE.main).setThumbnail(CONFIG.LOGO_URL);
             const button = new ButtonBuilder().setCustomId(CONFIG.VERIFY_BUTTON_ID).setLabel(`${verifyCount}`).setEmoji('✅').setStyle(ButtonStyle.Success);
             await verifyChannel.send({ embeds: [embed], components: [new ActionRowBuilder().addComponents(button)] });
         }
@@ -1411,8 +868,6 @@ client.once('ready', async () => {
         await resetCountingChannel(state);
     } catch (err) { console.error('Counting fout:', err.message); }
 
-    try { await updateCasinoPanel(); } catch (err) {}
-    try { await updateCasinoLeaderboard(); } catch (err) {}
     try { await updateMembersList(); } catch (err) {}
     try { await updateCustomRolePanel(); } catch (err) {}
 
@@ -1538,7 +993,7 @@ client.on('messageCreate', async (message) => {
     }
     if (message.channel.id === CONFIG.COUNTING_CHANNEL_ID) { await handleCountingMessage(message); return; }
     if (message.guild) {
-        const protectedChannels = [CONFIG.HONEYPOT_CHANNEL_ID, CONFIG.HONEYPOT_LOG_ID, CONFIG.VERIFY_LOG_ID, CONFIG.SNAP_LOG_ID, CONFIG.CALL_LOG_ID, CONFIG.JOIN_LEAVE_LOG_ID, CONFIG.MEMBERS_LIST_CHANNEL_ID, CONFIG.CUSTOM_ROLE_PANEL_CHANNEL_ID, CONFIG.GIVEAWAY_CHANNEL_ID, CONFIG.GIVEAWAY_LOG_ID, CONFIG.ROLE_MANAGER_LOG_ID, CONFIG.COUNTING_CHANNEL_ID, CONFIG.CASINO_CHANNEL_ID, CONFIG.CASINO_LEADERBOARD_CHANNEL_ID];
+        const protectedChannels = [CONFIG.HONEYPOT_CHANNEL_ID, CONFIG.HONEYPOT_LOG_ID, CONFIG.VERIFY_LOG_ID, CONFIG.SNAP_LOG_ID, CONFIG.CALL_LOG_ID, CONFIG.JOIN_LEAVE_LOG_ID, CONFIG.MEMBERS_LIST_CHANNEL_ID, CONFIG.CUSTOM_ROLE_PANEL_CHANNEL_ID, CONFIG.GIVEAWAY_CHANNEL_ID, CONFIG.GIVEAWAY_LOG_ID, CONFIG.ROLE_MANAGER_LOG_ID, CONFIG.COUNTING_CHANNEL_ID];
         if (!protectedChannels.includes(message.channel.id)) { const deleted = await handleAntiLink(message); if (deleted) return; }
     }
 });
@@ -1582,42 +1037,6 @@ async function checkEmptyCalls() {
 client.on('interactionCreate', async (interaction) => {
 
     if (interaction.isChatInputCommand()) {
-        if (interaction.commandName === 'chips') {
-            const u = getCasinoUser(interaction.user.id);
-            const embed = new EmbedBuilder().setTitle('🪙 Jouw chips').setDescription(`**Chips:** ${u.chips}\n**Wins:** ${u.wins}\n**Losses:** ${u.losses}\n**Games:** ${u.gamesPlayed}`).setColor(CASINO_GOLD).setThumbnail(interaction.user.displayAvatarURL({ dynamic: true, size: 128 })).setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL });
-            return interaction.reply({ embeds: [embed], flags: MessageFlags.Ephemeral });
-        }
-
-        if (interaction.commandName === 'givechips') {
-            if (interaction.user.id !== CONFIG.CHIP_GIVER_ID) {
-                return interaction.reply({ content: '❌ Geen toestemming.', flags: MessageFlags.Ephemeral });
-            }
-            const target = interaction.options.getUser('user');
-            const amount = interaction.options.getInteger('amount');
-            if (target.bot) return interaction.reply({ content: '❌ Kan geen chips aan een bot geven.', flags: MessageFlags.Ephemeral });
-            const u = getCasinoUser(target.id);
-            u.chips += amount;
-            await saveToGist();
-            await updateCasinoLeaderboard();
-            const embed = new EmbedBuilder()
-                .setTitle('🪙 Chips gegeven')
-                .setDescription(`**Van:** <@${interaction.user.id}>\n**Aan:** <@${target.id}>\n**Bedrag:** +${amount} chips\n**Nieuwe balans van ontvanger:** ${u.chips} chips`)
-                .setColor(CASINO_GOLD)
-                .setThumbnail(target.displayAvatarURL({ dynamic: true, size: 128 }))
-                .setFooter({ text: CONFIG.SERVER_NAME, iconURL: CONFIG.LOGO_URL })
-                .setTimestamp();
-            return interaction.reply({ embeds: [embed] });
-        }
-
-        if (interaction.commandName === 'blackjack') return playBlackjack(interaction, interaction.options.getInteger('inzet'));
-        if (interaction.commandName === 'roulette') return playRoulette(interaction, interaction.options.getInteger('inzet'), interaction.options.getString('kleur'));
-        if (interaction.commandName === 'crasher') {
-            const bet = interaction.options.getInteger('inzet');
-            const auto = interaction.options.getNumber('auto_cashout');
-            return playCrasher(interaction, bet, auto === null ? null : auto);
-        }
-        if (interaction.commandName === 'balloon') return playBalloon(interaction, interaction.options.getInteger('inzet'));
-
         if (interaction.commandName === 'clear') {
             if (!interaction.member.permissions.has(PermissionFlagsBits.ManageMessages)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
             const amount = interaction.options.getInteger('amount');
@@ -1704,7 +1123,7 @@ client.on('interactionCreate', async (interaction) => {
             const raw = interaction.fields.getTextInputValue('cr_name').trim();
             if (!raw) return interaction.editReply({ content: 'Ongeldig.' });
             const fontName = toFont(raw);
-            const newRole = await interaction.guild.roles.create({ name: fontName, color: 0x9b59b6, reason: `Custom role door ${interaction.user.tag}` });
+            const newRole = await interaction.guild.roles.create({ name: fontName, color: 0x8B4513, reason: `Custom role door ${interaction.user.tag}` });
             customRoles.push({ name: fontName, roleId: newRole.id, order: customRoles.length });
             await saveToGist();
             await updateCustomRolePanel();
@@ -1805,165 +1224,188 @@ client.on('interactionCreate', async (interaction) => {
         if (interaction.customId.startsWith('call_allow_select_')) {
             const channelId = interaction.customId.replace('call_allow_select_', '');
             const call = activeCalls.get(channelId);
-            if (!call || interaction.user.id !== call.ownerId) return interaction.reply({ content: 'Niet toegestaan.', flags: MessageFlags.Ephemeral });
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
             const userId = interaction.values[0];
-            try {
-                const channel = await client.channels.fetch(channelId);
-                await channel.permissionOverwrites.edit(userId, { ViewChannel: true, Connect: true });
-                if (!callAllowed.has(channelId)) callAllowed.set(channelId, new Set());
-                callAllowed.get(channelId).add(userId);
-                await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
-                await interaction.reply({ content: `<@${userId}> toegelaten.`, flags: MessageFlags.Ephemeral });
-            } catch (err) { await interaction.reply({ content: 'Mislukt.', flags: MessageFlags.Ephemeral }); }
+            const channel = await client.channels.fetch(channelId).catch(() => null);
+            if (!channel) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            await channel.permissionOverwrites.edit(userId, { ViewChannel: true, Connect: true }).catch(() => {});
+            const allowed = callAllowed.get(channelId) || new Set();
+            allowed.add(userId);
+            callAllowed.set(channelId, allowed);
+            await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
+            await interaction.update({ content: `✅ <@${userId}> toegevoegd.`, components: [] });
             return;
         }
         if (interaction.customId.startsWith('call_remove_select_')) {
             const channelId = interaction.customId.replace('call_remove_select_', '');
             const call = activeCalls.get(channelId);
-            if (!call || interaction.user.id !== call.ownerId) return interaction.reply({ content: 'Niet toegestaan.', flags: MessageFlags.Ephemeral });
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
             const userId = interaction.values[0];
-            if (userId === call.ownerId) return interaction.reply({ content: 'Kan jezelf niet verwijderen.', flags: MessageFlags.Ephemeral });
-            try {
-                const channel = await client.channels.fetch(channelId);
-                await channel.permissionOverwrites.delete(userId).catch(() => {});
-                const allowed = callAllowed.get(channelId);
-                if (allowed) allowed.delete(userId);
-                const vm = channel.members.get(userId);
-                if (vm) await vm.voice.disconnect('Verwijderd').catch(() => {});
-                await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
-                await interaction.reply({ content: `<@${userId}> verwijderd.`, flags: MessageFlags.Ephemeral });
-            } catch (err) { await interaction.reply({ content: 'Mislukt.', flags: MessageFlags.Ephemeral }); }
+            if (userId === call.ownerId) return interaction.reply({ content: 'Je kan de eigenaar niet verwijderen.', flags: MessageFlags.Ephemeral });
+            const channel = await client.channels.fetch(channelId).catch(() => null);
+            if (!channel) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            await channel.permissionOverwrites.delete(userId).catch(() => {});
+            const member = await interaction.guild.members.fetch(userId).catch(() => null);
+            if (member && member.voice.channelId === channelId) await member.voice.disconnect().catch(() => {});
+            const allowed = callAllowed.get(channelId) || new Set();
+            allowed.delete(userId);
+            callAllowed.set(channelId, allowed);
+            await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
+            await interaction.update({ content: `✅ <@${userId}> verwijderd.`, components: [] });
             return;
         }
         return;
     }
 
-    if (!interaction.isButton()) return;
+    if (interaction.isButton()) {
+        const id = interaction.customId;
 
-    if (interaction.customId === 'casino_reset') {
-        const u = getCasinoUser(interaction.user.id);
-        if (u.chips > 0) return interaction.reply({ content: 'Je hebt nog chips.', flags: MessageFlags.Ephemeral });
-        resetCasinoUser(interaction.user.id);
-        await saveToGist();
-        return interaction.update({ content: '✅ Je chips zijn gereset naar **100**.', components: [] });
-    }
-
-    if (interaction.customId.startsWith('bj_hit_')) return handleBjHit(interaction, interaction.customId.replace('bj_hit_', ''));
-    if (interaction.customId.startsWith('bj_stand_')) return handleBjStand(interaction, interaction.customId.replace('bj_stand_', ''));
-    if (interaction.customId.startsWith('crash_cashout_')) return handleCrashCashout(interaction, interaction.customId.replace('crash_cashout_', ''));
-    if (interaction.customId.startsWith('balloon_pump_')) return handleBalloonPump(interaction, interaction.customId.replace('balloon_pump_', ''));
-    if (interaction.customId.startsWith('balloon_cashout_')) return handleBalloonCashout(interaction, interaction.customId.replace('balloon_cashout_', ''));
-
-    if (interaction.customId.startsWith('gw_join_') || (interaction.customId.startsWith('gw_reroll_') && !interaction.customId.startsWith('gw_reroll_old_') && !interaction.customId.startsWith('gw_reroll_new_'))) return handleGiveawayButton(interaction);
-
-    if (interaction.customId === 'cr_add') {
-        if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
-        const modal = new ModalBuilder().setCustomId('cr_modal_add').setTitle('Rol toevoegen');
-        const input = new TextInputBuilder().setCustomId('cr_name').setLabel('Naam (zonder font)').setStyle(TextInputStyle.Short).setMaxLength(50).setRequired(true);
-        modal.addComponents(new ActionRowBuilder().addComponents(input));
-        return interaction.showModal(modal);
-    }
-    if (interaction.customId === 'cr_remove') {
-        if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
-        if (customRoles.length === 0) return interaction.reply({ content: 'Geen rollen.', flags: MessageFlags.Ephemeral });
-        const select = new StringSelectMenuBuilder().setCustomId('cr_select_remove').setPlaceholder('Kies').addOptions(customRoles.map(c => ({ label: c.name, value: c.roleId })));
-        return interaction.reply({ content: 'Kies:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
-    }
-    if (interaction.customId === 'cr_rename') {
-        if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
-        if (customRoles.length === 0) return interaction.reply({ content: 'Geen rollen.', flags: MessageFlags.Ephemeral });
-        const select = new StringSelectMenuBuilder().setCustomId('cr_select_rename').setPlaceholder('Kies').addOptions(customRoles.map(c => ({ label: c.name, value: c.roleId })));
-        return interaction.reply({ content: 'Kies:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
-    }
-    if (interaction.customId === 'cr_up' || interaction.customId === 'cr_down') {
-        if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
-        if (customRoles.length < 2) return interaction.reply({ content: 'Min 2 rollen.', flags: MessageFlags.Ephemeral });
-        const dir = interaction.customId === 'cr_up' ? 'up' : 'down';
-        const opts = [];
-        for (let i = 0; i < customRoles.length; i++) {
-            if (dir === 'up' && i === 0) continue;
-            if (dir === 'down' && i === customRoles.length - 1) continue;
-            opts.push({ label: customRoles[i].name, value: `${customRoles[i].roleId}:${dir}` });
+        // Verify
+        if (id === CONFIG.VERIFY_BUTTON_ID) {
+            const member = interaction.member;
+            if (member.roles.cache.has(CONFIG.VERIFY_ROLE_ID)) return interaction.reply({ content: 'Je bent al geverifieerd.', flags: MessageFlags.Ephemeral });
+            await member.roles.add(CONFIG.VERIFY_ROLE_ID).catch(() => {});
+            await sendLog(interaction.guild, CONFIG.VERIFY_LOG_ID, {
+                title: '✅ Geverifieerd',
+                description: `**Gebruiker:** ${interaction.user.tag} (\`${interaction.user.id}\`)`,
+                color: PURPLE.main, thumbnail: interaction.user.displayAvatarURL({ dynamic: true, size: 128 })
+            });
+            return interaction.reply({ content: '✅ Je bent geverifieerd!', flags: MessageFlags.Ephemeral });
         }
-        if (opts.length === 0) return interaction.reply({ content: 'Niks te verplaatsen.', flags: MessageFlags.Ephemeral });
-        const select = new StringSelectMenuBuilder().setCustomId('cr_select_move').setPlaceholder('Kies').addOptions(opts);
-        return interaction.reply({ content: 'Kies:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
-    }
 
-    if (interaction.customId === 'call_open_public' || interaction.customId === 'call_open_private') {
-        const isPrivate = interaction.customId === 'call_open_private';
-        const modal = new ModalBuilder().setCustomId(isPrivate ? 'call_modal_private' : 'call_modal_public').setTitle(isPrivate ? 'Privé call' : 'Openbare call');
-        const input = new TextInputBuilder().setCustomId('call_name').setLabel('Naam').setStyle(TextInputStyle.Short).setMaxLength(50).setRequired(true);
-        modal.addComponents(new ActionRowBuilder().addComponents(input));
-        return interaction.showModal(modal);
-    }
-    if (interaction.customId === 'call_office_panel') {
-        const mine = [];
-        for (const [cid, call] of activeCalls.entries()) if (call.ownerId === interaction.user.id) mine.push({ cid, ...call });
-        if (mine.length === 0) return interaction.reply({ content: 'Geen actieve call.', flags: MessageFlags.Ephemeral });
-        for (let i = 0; i < mine.length; i++) {
-            const c = mine[i];
-            const payload = buildCallInfoMessage(c.cid, c.ownerId, c.isPrivate);
-            if (i === 0) await interaction.reply({ ...payload, flags: MessageFlags.Ephemeral });
-            else await interaction.followUp({ ...payload, flags: MessageFlags.Ephemeral });
+        // Snap ping
+        if (id === CONFIG.SNAP_BUTTON_ID) {
+            const member = interaction.member;
+            if (member.roles.cache.has(CONFIG.SNAP_ROLE_ID)) {
+                await member.roles.remove(CONFIG.SNAP_ROLE_ID).catch(() => {});
+                return interaction.reply({ content: '👻 Snapchat Ping **uitgezet**.', flags: MessageFlags.Ephemeral });
+            } else {
+                await member.roles.add(CONFIG.SNAP_ROLE_ID).catch(() => {});
+                await sendLog(interaction.guild, CONFIG.SNAP_LOG_ID, {
+                    title: '👻 Snapchat Ping aan',
+                    description: `**Gebruiker:** ${interaction.user.tag} (\`${interaction.user.id}\`)`,
+                    color: PURPLE.main, thumbnail: interaction.user.displayAvatarURL({ dynamic: true, size: 128 })
+                });
+                return interaction.reply({ content: '👻 Snapchat Ping **aangezet**.', flags: MessageFlags.Ephemeral });
+            }
+        }
+
+        // Custom role panel
+        if (id === 'cr_add') {
+            if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
+            const modal = new ModalBuilder().setCustomId('cr_modal_add').setTitle('Rol toevoegen');
+            const input = new TextInputBuilder().setCustomId('cr_name').setLabel('Naam van de rol').setStyle(TextInputStyle.Short).setMaxLength(50).setRequired(true);
+            modal.addComponents(new ActionRowBuilder().addComponents(input));
+            return interaction.showModal(modal);
+        }
+        if (id === 'cr_remove') {
+            if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
+            if (customRoles.length === 0) return interaction.reply({ content: 'Geen rollen.', flags: MessageFlags.Ephemeral });
+            const select = new StringSelectMenuBuilder().setCustomId('cr_select_remove').setPlaceholder('Kies een rol').addOptions(customRoles.slice(0, 25).map(c => ({ label: c.name, value: c.roleId })));
+            return interaction.reply({ content: 'Kies een rol om te verwijderen:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
+        }
+        if (id === 'cr_rename') {
+            if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
+            if (customRoles.length === 0) return interaction.reply({ content: 'Geen rollen.', flags: MessageFlags.Ephemeral });
+            const select = new StringSelectMenuBuilder().setCustomId('cr_select_rename').setPlaceholder('Kies een rol').addOptions(customRoles.slice(0, 25).map(c => ({ label: c.name, value: c.roleId })));
+            return interaction.reply({ content: 'Kies een rol om te hernoemen:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
+        }
+        if (id === 'cr_up' || id === 'cr_down') {
+            if (!isCustomRoleManager(interaction)) return interaction.reply({ content: 'Geen toestemming.', flags: MessageFlags.Ephemeral });
+            if (customRoles.length < 2) return interaction.reply({ content: 'Niet genoeg rollen.', flags: MessageFlags.Ephemeral });
+            const dir = id === 'cr_up' ? 'up' : 'down';
+            const select = new StringSelectMenuBuilder().setCustomId('cr_select_move').setPlaceholder('Kies een rol').addOptions(customRoles.slice(0, 25).map(c => ({ label: c.name, value: `${c.roleId}:${dir}` })));
+            return interaction.reply({ content: `Kies een rol om ${dir === 'up' ? 'omhoog' : 'omlaag'} te verplaatsen:`, components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
+        }
+
+        // Giveaway
+        if (id.startsWith('gw_join_') || id.startsWith('gw_reroll_')) return handleGiveawayButton(interaction);
+
+        // Call panel
+        if (id === 'call_open_public' || id === 'call_open_private') {
+            const isPrivate = id === 'call_open_private';
+            const modal = new ModalBuilder().setCustomId(isPrivate ? 'call_modal_private' : 'call_modal_public').setTitle(isPrivate ? 'Privé call' : 'Openbare call');
+            const input = new TextInputBuilder().setCustomId('call_name').setLabel('Naam van de call').setStyle(TextInputStyle.Short).setMaxLength(50).setRequired(true);
+            modal.addComponents(new ActionRowBuilder().addComponents(input));
+            return interaction.showModal(modal);
+        }
+        if (id === 'call_office_panel') {
+            let own = null;
+            for (const [cid, c] of activeCalls.entries()) if (c.ownerId === interaction.user.id) { own = cid; break; }
+            if (!own) return interaction.reply({ content: 'Je hebt geen actieve call.', flags: MessageFlags.Ephemeral });
+            const call = activeCalls.get(own);
+            return interaction.reply({ ...buildCallInfoMessage(own, call.ownerId, call.isPrivate), flags: MessageFlags.Ephemeral });
+        }
+        if (id.startsWith('call_allow_')) {
+            const channelId = id.replace('call_allow_', '');
+            const call = activeCalls.get(channelId);
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
+            const select = new UserSelectMenuBuilder().setCustomId(`call_allow_select_${channelId}`).setPlaceholder('Kies een gebruiker').setMaxValues(1);
+            return interaction.reply({ content: 'Kies wie je wil toelaten:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
+        }
+        if (id.startsWith('call_remove_')) {
+            const channelId = id.replace('call_remove_', '');
+            const call = activeCalls.get(channelId);
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
+            const select = new UserSelectMenuBuilder().setCustomId(`call_remove_select_${channelId}`).setPlaceholder('Kies een gebruiker').setMaxValues(1);
+            return interaction.reply({ content: 'Kies wie je wil verwijderen:', components: [new ActionRowBuilder().addComponents(select)], flags: MessageFlags.Ephemeral });
+        }
+        if (id.startsWith('call_hide_')) {
+            return interaction.reply({ content: '🙈 Bericht verborgen.', flags: MessageFlags.Ephemeral }).then(() => interaction.deleteReply().catch(() => {})).catch(() => {});
+        }
+        if (id.startsWith('call_delete_')) {
+            const channelId = id.replace('call_delete_', '');
+            const call = activeCalls.get(channelId);
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id && !interaction.member.permissions.has(PermissionFlagsBits.ManageChannels)) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
+            const channel = await client.channels.fetch(channelId).catch(() => null);
+            if (channel) await channel.delete('Verwijderd door eigenaar').catch(() => {});
+            activeCalls.delete(channelId); callAllowed.delete(channelId); callInfoMessages.delete(channelId);
+            return interaction.reply({ content: '✅ Call verwijderd.', flags: MessageFlags.Ephemeral });
         }
         return;
     }
-    if (interaction.customId.startsWith('call_allow_') && !interaction.customId.startsWith('call_allow_select_')) {
-        const cid = interaction.customId.replace('call_allow_', '');
-        const call = activeCalls.get(cid);
-        if (!call || interaction.user.id !== call.ownerId) return interaction.reply({ content: 'Niet toegestaan.', flags: MessageFlags.Ephemeral });
-        const row = new ActionRowBuilder().addComponents(new UserSelectMenuBuilder().setCustomId(`call_allow_select_${cid}`).setPlaceholder('Kies').setMinValues(1).setMaxValues(1));
-        return interaction.reply({ content: 'Kies:', components: [row], flags: MessageFlags.Ephemeral });
-    }
-    if (interaction.customId.startsWith('call_remove_') && !interaction.customId.startsWith('call_remove_select_')) {
-        const cid = interaction.customId.replace('call_remove_', '');
-        const call = activeCalls.get(cid);
-        if (!call || interaction.user.id !== call.ownerId) return interaction.reply({ content: 'Niet toegestaan.', flags: MessageFlags.Ephemeral });
-        const row = new ActionRowBuilder().addComponents(new UserSelectMenuBuilder().setCustomId(`call_remove_select_${cid}`).setPlaceholder('Kies').setMinValues(1).setMaxValues(1));
-        return interaction.reply({ content: 'Kies:', components: [row], flags: MessageFlags.Ephemeral });
-    }
-    if (interaction.customId.startsWith('call_hide_')) {
-        try { await interaction.update({ content: '🙈 Verborgen.', embeds: [], components: [] }); } catch (e) {}
-        return;
-    }
-    if (interaction.customId.startsWith('call_delete_')) {
-        const cid = interaction.customId.replace('call_delete_', '');
-        const call = activeCalls.get(cid);
-        if (!call || interaction.user.id !== call.ownerId) return interaction.reply({ content: 'Niet toegestaan.', flags: MessageFlags.Ephemeral });
-        const channel = await client.channels.fetch(cid).catch(() => null);
-        if (channel) await channel.delete().catch(() => {});
-        activeCalls.delete(cid); callAllowed.delete(cid); callInfoMessages.delete(cid);
-        try { await interaction.update({ content: '🗑️ Verwijderd.', embeds: [], components: [] }); } catch (e) {}
-        return;
-    }
 
-    if (interaction.customId === CONFIG.VERIFY_BUTTON_ID) {
-        try {
-            const role = interaction.guild.roles.cache.get(CONFIG.VERIFY_ROLE_ID);
-            if (!role) return interaction.reply({ content: 'Rol niet gevonden.', flags: MessageFlags.Ephemeral });
-            if (interaction.member.roles.cache.has(CONFIG.VERIFY_ROLE_ID)) return interaction.reply({ content: 'Al geverifieerd.', flags: MessageFlags.Ephemeral });
-            await interaction.member.roles.add(role);
-            const count = await countRoleMembers(interaction.guild, CONFIG.VERIFY_ROLE_ID, true);
-            const newRow = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(CONFIG.VERIFY_BUTTON_ID).setLabel(`${count}`).setEmoji('✅').setStyle(ButtonStyle.Success));
-            await interaction.message.edit({ components: [newRow] }).catch(() => {});
-            return interaction.reply({ content: 'Geverifieerd!', flags: MessageFlags.Ephemeral });
-        } catch (err) { if (!interaction.replied) await interaction.reply({ content: 'Fout.', flags: MessageFlags.Ephemeral }).catch(() => {}); }
+    if (interaction.isUserSelectMenu()) {
+        if (interaction.customId.startsWith('call_allow_select_')) {
+            const channelId = interaction.customId.replace('call_allow_select_', '');
+            const call = activeCalls.get(channelId);
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
+            const userId = interaction.values[0];
+            const channel = await client.channels.fetch(channelId).catch(() => null);
+            if (!channel) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            await channel.permissionOverwrites.edit(userId, { ViewChannel: true, Connect: true }).catch(() => {});
+            const allowed = callAllowed.get(channelId) || new Set();
+            allowed.add(userId);
+            callAllowed.set(channelId, allowed);
+            await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
+            return interaction.update({ content: `✅ <@${userId}> toegevoegd.`, components: [] });
+        }
+        if (interaction.customId.startsWith('call_remove_select_')) {
+            const channelId = interaction.customId.replace('call_remove_select_', '');
+            const call = activeCalls.get(channelId);
+            if (!call) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            if (call.ownerId !== interaction.user.id) return interaction.reply({ content: 'Alleen de eigenaar kan dit.', flags: MessageFlags.Ephemeral });
+            const userId = interaction.values[0];
+            if (userId === call.ownerId) return interaction.reply({ content: 'Je kan de eigenaar niet verwijderen.', flags: MessageFlags.Ephemeral });
+            const channel = await client.channels.fetch(channelId).catch(() => null);
+            if (!channel) return interaction.reply({ content: 'Call bestaat niet meer.', flags: MessageFlags.Ephemeral });
+            await channel.permissionOverwrites.delete(userId).catch(() => {});
+            const member = await interaction.guild.members.fetch(userId).catch(() => null);
+            if (member && member.voice.channelId === channelId) await member.voice.disconnect().catch(() => {});
+            const allowed = callAllowed.get(channelId) || new Set();
+            allowed.delete(userId);
+            callAllowed.set(channelId, allowed);
+            await updateCallControlMessage(channelId, call.ownerId, call.isPrivate);
+            return interaction.update({ content: `✅ <@${userId}> verwijderd.`, components: [] });
+        }
         return;
-    }
-    if (interaction.customId === CONFIG.SNAP_BUTTON_ID) {
-        try {
-            const role = interaction.guild.roles.cache.get(CONFIG.SNAP_ROLE_ID);
-            if (!role) return interaction.reply({ content: 'Rol niet gevonden.', flags: MessageFlags.Ephemeral });
-            if (interaction.member.roles.cache.has(CONFIG.SNAP_ROLE_ID)) return interaction.reply({ content: 'Al gekoppeld.', flags: MessageFlags.Ephemeral });
-            await interaction.member.roles.add(role);
-            const count = await countRoleMembers(interaction.guild, CONFIG.SNAP_ROLE_ID, true);
-            const newRow = new ActionRowBuilder().addComponents(new ButtonBuilder().setCustomId(CONFIG.SNAP_BUTTON_ID).setLabel(`${count}`).setEmoji('👻').setStyle(ButtonStyle.Primary));
-            await interaction.message.edit({ components: [newRow] }).catch(() => {});
-            return interaction.reply({ content: 'Rol gekregen.', flags: MessageFlags.Ephemeral });
-        } catch (err) { if (!interaction.replied) await interaction.reply({ content: 'Fout.', flags: MessageFlags.Ephemeral }).catch(() => {}); }
     }
 });
 
-client.on('error', (err) => console.error('Client error:', err));
-client.login(CONFIG.TOKEN);
+client.login(CONFIG.TOKEN).catch(err => console.error('Login fout:', err.message));
