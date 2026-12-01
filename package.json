@@ -1,0 +1,15 @@
+{
+  "name": "familie-snus-bot",
+  "version": "1.0.0",
+  "description": "Familie Snus",
+  "main": "bot.js",
+  "scripts": {
+    "start": "node bot.js"
+  },
+  "dependencies": {
+    "discord.js": "^14.14.1"
+  },
+  "engines": {
+    "node": "18.x"
+  }
+}
